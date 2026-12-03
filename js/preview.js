@@ -5,7 +5,7 @@ import { scene } from './scene.js';
 import { disposeObject3D } from './dispose.js';
 import { registry } from './registry.js';
 import { createSolidMaterial, PREVIEW_MAT, PREVIEW_EMAT } from './materials.js';
-import { buildShapeMesh, readParamsFromState } from './shapes/index.js';
+import { buildShapeMesh } from './shapes/index.js';
 import { readShapeSpec } from './form.js';
 import { hexToInt } from './utils.js';
 
@@ -23,7 +23,7 @@ export function updatePreview() {
   const editing = state.editingIndex >= 0;
   // 編集中は編集対象のタイプ、新規配置時は選択中のタイプでプレビュー
   const type = editing ? registry.get(state.editingIndex).type : state.activeType;
-  const spec = { ...readShapeSpec(type), type, params: readParamsFromState(type) };
+  const spec = readShapeSpec(type); // params（入力欄から作る分も含む）まで readShapeSpec が作る
 
   // 編集中は半透明プレビュー、新規配置時は選択色でプレビュー
   const mat = editing

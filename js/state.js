@@ -21,6 +21,7 @@ const data = {
 
   // ピラーパラメータ（フォーム/プレビュー用）
   pillarAxis: PILLAR_AXIS.Y,
+  pillarRepeatOn: false, // 繰り返しのON/OFF（OFFならサイズ欄は長さだけ。ONなら軸以外の行に 繰り返し・間隔 が出る）
 
   // 楕円パラメータ（フォーム用。schem 出力には関係しない）
   ellipseCircle: false,      // isCircle: xz を同じサイズに連動

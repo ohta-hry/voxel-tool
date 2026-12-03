@@ -44,6 +44,8 @@ persistence.js  createSaveData()                  voxel_schem.export_schem
 | `roof` | `roofGable` | `true` で両流れ（省略は `false`） |
 | `ellipse` | `isCircle` `isFixedCenter` | 画面の入力補助（`true`/`false`。省略は `false`）。xz のサイズ連動（円）と、中心固定（増減幅2・位置を動かす）のボタンの状態を、編集時に復元するための値で、**`.schem` の出力には関係しない**（Python は読まない）。ページ上の表示名は「楕円」 |
 | `pillar` | `pillarAxis` | `x` `y` `z`（伸びる方向）。空・不正な値は `y`（縦）。`sx` `sy` `sz` のうち**軸に対応する値が長さ**で、軸以外は `1` で保存される（Python は軸以外の値を無視する） |
+| `pillar` | `pillarRepeatX` `pillarRepeatY` `pillarRepeatZ` | 各方向の繰り返し回数（1以上の整数。省略・不正な値は `1` = 繰り返しなし）。**軸以外の2方向**に1本（1×1×長さ）を並べる（2方向で格子状）。軸自身の方向は無視（JS の `normalizePillarRepeat` と同じ規則） |
+| `pillar` | `pillarGapX` `pillarGapY` `pillarGapZ` | 各方向の、1本と次の1本のあいだの**空きマス数**（0以上の整数。省略・不正な値は `1`）。開始位置の差は「1 + 間隔」。例: その方向だけ 繰り返し2・間隔5 → ■□□□□□■ / 繰り返し4・間隔3 → ■□□□■□□□■□□□■（JS の `normalizePillarGap` と同じ規則） |
 
 ## 3. Python 側の検証
 
@@ -73,7 +75,7 @@ persistence.js  createSaveData()                  voxel_schem.export_schem
 | box | 3軸のうち2軸以上で端に接するセル | 原点セルを偶数とし、偶数=gray / 奇数=white |
 | cross_pillar | 上下面: 外周（角を除く）と内側の4角（中央は空洞）。中間層: 角の隣のセルだけ | 偶数=white / 奇数=gray（**箱とは逆位相**） |
 | ellipse | 楕円のセルのうち、下記の条件を満たすセル（B/C） | 黒/白。原点セル (0,0,0) が黒（C のみ。(0,0) が楕円の外でも位相は同じ） |
-| pillar | 全ボクセルが辺（1×1×長さ） | 原点セルを偶数とし、偶数=gray / 奇数=white（箱と同じ位相。C のみ） |
+| pillar | 全ボクセルが辺（1×1×長さ。繰り返しで並べた柱もすべて） | 柱ごとに原点セルを偶数とし、偶数=gray / 奇数=white（箱と同じ位相。C のみ）。並べた柱はどれも同じ模様 |
 | roof | （辺の概念なし。全セルを屋根として置く） | － |
 
 ※ 角欠け直方体の辺は、JS の「辺ボクセル表示」とは別の定義です（これも意図した仕様）。

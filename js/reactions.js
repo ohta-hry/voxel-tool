@@ -13,10 +13,10 @@ export function initReactions() {
   subscribe('edgeVoxelMode', () => {
     applyEdgeVoxelMode(registry.entries);
   });
-  subscribe(['activeType', 'activeColor', 'roofAxis', 'roofGable', 'pillarAxis'], updatePreview);
+  subscribe(['activeType', 'activeColor', 'roofAxis', 'roofGable', 'pillarAxis', 'pillarRepeatOn'], updatePreview);
   subscribe(['roofAxis', 'roofGable'], updateRoofAxisButtons);
-  subscribe('pillarAxis', updatePillarAxisButtons);
-  subscribe(['activeType', 'pillarAxis'], syncPillarForm);
+  subscribe(['pillarAxis', 'pillarRepeatOn'], updatePillarAxisButtons);
+  subscribe(['activeType', 'pillarAxis', 'pillarRepeatOn'], syncPillarForm);
   subscribe(['ellipseCircle', 'ellipseFixedCenter'], updateEllipseButtons);
   // 「円」がONのまま楕円を選んだら、xz のサイズをそろえる
   subscribe('activeType', () => {

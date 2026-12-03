@@ -22,14 +22,18 @@ export const dom = {
   btnPillarX: byId('btn-pillar-x'),
   btnPillarY: byId('btn-pillar-y'),
   btnPillarZ: byId('btn-pillar-z'),
+  btnPillarRepeat: byId('btn-pillar-repeat'),
 
   // 楕円
   btnEllipseCircle: byId('btn-ellipse-circle'),
   btnEllipseCenter: byId('btn-ellipse-center'),
 
-  // サイズ欄（ピラーでは軸に対応する1つだけを「長さ」として表示する）
+  // サイズ欄（ピラーでは、軸の行 = 長さ。繰り返しONなら軸以外の行に「繰り返し」（サイズ欄）と「間隔」（右の欄）が出る。OFFなら長さだけ）
+  spinPanel: byId('spin-panel'),
   sizeHeader: byId('size-header'),
+  gapHeader: byId('gap-header'),
   sizeWraps: { x: byId('size-wrap-x'), y: byId('size-wrap-y'), z: byId('size-wrap-z') },
+  gapWraps: { x: byId('gap-wrap-x'), y: byId('gap-wrap-y'), z: byId('gap-wrap-z') },
 
   // 設定ドロワー
   drawer: byId('settings-drawer'),

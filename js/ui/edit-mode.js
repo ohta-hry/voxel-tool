@@ -3,8 +3,8 @@ import { dom } from '../dom.js';
 import { queryAll } from '../dom-utils.js';
 import { state, batch } from '../state.js';
 import { registry } from '../registry.js';
-import { syncStateFromEntry } from '../shapes/index.js';
-import { getValues, setValues } from '../form.js';
+import { syncStateFromEntry, getShape } from '../shapes/index.js';
+import { getValues, setValues, resetGaps } from '../form.js';
 import { updatePreview } from '../preview.js';
 import { resetBoxSelect } from './dropdown.js';
 import { setActiveType } from './type-grid.js';
@@ -46,7 +46,7 @@ function leaveEditState() {
 export function enterNormalMode() {
   leaveEditState();
   const d = UI.defaultBox;
-  setValues(d.ox, d.oy, d.oz, d.sx, d.sy, d.sz);
+  setValues(d.ox, d.oy, d.oz, d.sx, d.sy, d.sz, {});
   updatePreview();
 }
 
@@ -68,7 +68,9 @@ export function enterEditMode(idx) {
   registry.highlight(idx, true);
 
   const e = registry.get(idx);
-  setValues(e.ox, e.oy, e.oz, e.sx, e.sy, e.sz);
+  // サイズ欄の意味が違う形状（ピラーの繰り返し・間隔）は、shape.sizesToForm で入力欄の値に直す
+  const sizes = getShape(e.type).sizesToForm?.(e) ?? e;
+  setValues(e.ox, e.oy, e.oz, sizes.sx, sizes.sy, sizes.sz, sizes.gx === undefined ? {} : sizes);
 
   // エントリの形状固有パラメータ（屋根の勾配軸など）をUI状態へ反映する
   // 変更はまとめて通知し、プレビュー/ボタン表示の更新を1回にする
