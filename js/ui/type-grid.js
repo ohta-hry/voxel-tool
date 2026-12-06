@@ -3,7 +3,7 @@ import { queryAll } from '../dom-utils.js';
 import { state } from '../state.js';
 import { registry } from '../registry.js';
 import { listShapes, getShape } from '../shapes/index.js';
-import { commitSizesToForm } from '../form.js';
+import { commitSizesToForm, getValues, setValues } from '../form.js';
 
 // タイプ選択（state.activeType の変更が reactions.js 経由で syncTypeCards / プレビューに反映される）
 /** @param {string} typeId */
@@ -57,6 +57,12 @@ export function buildTypeGrid() {
       }
       // サイズ欄の意味が違う形状（ピラー）から離れるときは、入力欄を実際のサイズにそろえる
       if (id !== state.activeType && getShape(state.activeType).sizeFromForm) commitSizesToForm(state.activeType);
+      // サイズ欄の意味が違う形状（ピラー）を選ぶときは、入力欄をその形状の初期の並びにする（直方体の幅などを繰り返しに誤用しない）
+      if (id !== state.activeType && getShape(id).sizesOnSelect) {
+        const v = getValues();
+        const s = getShape(id).sizesOnSelect(v, state);
+        setValues(v.ox, v.oy, v.oz, s.sx, s.sy, s.sz, s);
+      }
       setActiveType(id);
     });
     grid.appendChild(card);

@@ -242,6 +242,15 @@
     width: 100%; text-align: center; outline: none; min-width: 0; padding: 0 2px;
   }
 
+  /* ピラーの繰り返しON: 各行に「間隔」欄の列が増える（軸の行は長さだけなので、その行の間隔欄は隠す） */
+  #gap-header, .gap-wrap { display: none; }
+  #spin-panel.rep-on .header-row, #spin-panel.rep-on .grid-row { grid-template-columns: 28px 1fr 1fr 1fr; }
+  #spin-panel.rep-on #gap-header { display: block; }
+  #spin-panel.rep-on .gap-wrap { display: flex; }
+  #spin-panel.rep-on .gap-wrap.axis-row { visibility: hidden; }
+  #spin-panel.rep-on .spin-btn { width: 20px; }
+  #spin-panel.rep-on .spin-input { font-size: 12px; }
+
   /* ── Tab bar ── */
   #tab-bar {
     display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;

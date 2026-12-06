@@ -71,7 +71,7 @@ export function initActions() {
       startDerive();
     } else {
       const d = UI.defaultBox;
-      setValues(d.ox, d.oy, d.oz, d.sx, d.sy, d.sz);
+      setValues(d.ox, d.oy, d.oz, d.sx, d.sy, d.sz, {});
       updatePreview();
     }
   });

@@ -117,6 +117,7 @@
         <div></div>
         <div class="col-header">基準点</div>
         <div class="col-header" id="size-header">サイズ</div>
+        <div class="col-header" id="gap-header">間隔</div>
       </div>
       <div class="grid-row" style="margin-top:6px">
         <div class="axis-label x">X</div>
@@ -129,6 +130,11 @@
           <button class="spin-btn" data-target="sx" data-delta="-1">−</button>
           <input class="spin-input" id="sx" type="number" value="1" min="1" step="1">
           <button class="spin-btn" data-target="sx" data-delta="1">+</button>
+        </div>
+        <div class="spin-wrap gap-wrap" id="gap-wrap-x">
+          <button class="spin-btn" data-target="gx" data-delta="-1">−</button>
+          <input class="spin-input" id="gx" type="number" value="1" min="0" step="1">
+          <button class="spin-btn" data-target="gx" data-delta="1">+</button>
         </div>
       </div>
       <div class="grid-row" style="margin-top:6px">
@@ -143,6 +149,11 @@
           <input class="spin-input" id="sz" type="number" value="1" min="1" step="1">
           <button class="spin-btn" data-target="sz" data-delta="1">+</button>
         </div>
+        <div class="spin-wrap gap-wrap" id="gap-wrap-z">
+          <button class="spin-btn" data-target="gz" data-delta="-1">−</button>
+          <input class="spin-input" id="gz" type="number" value="1" min="0" step="1">
+          <button class="spin-btn" data-target="gz" data-delta="1">+</button>
+        </div>
       </div>
       <div class="grid-row" style="margin-top:6px">
         <div class="axis-label y">Y</div>
@@ -155,6 +166,11 @@
           <button class="spin-btn" data-target="sy" data-delta="-1">−</button>
           <input class="spin-input" id="sy" type="number" value="1" min="1" step="1">
           <button class="spin-btn" data-target="sy" data-delta="1">+</button>
+        </div>
+        <div class="spin-wrap gap-wrap" id="gap-wrap-y">
+          <button class="spin-btn" data-target="gy" data-delta="-1">−</button>
+          <input class="spin-input" id="gy" type="number" value="1" min="0" step="1">
+          <button class="spin-btn" data-target="gy" data-delta="1">+</button>
         </div>
       </div>
     </div>
@@ -171,6 +187,7 @@
       <button id="btn-pillar-x" class="action-btn" style="flex:1;padding:6px 4px;font-size:11px;background:#1b1f2a;border:1px solid #2a2f3d;color:#555c70;">X</button>
       <button id="btn-pillar-y" class="action-btn" style="flex:1;padding:6px 4px;font-size:11px;background:#2a4a6e;border:1px solid #3a6a9e;color:#8ec8f8;">Y</button>
       <button id="btn-pillar-z" class="action-btn" style="flex:1;padding:6px 4px;font-size:11px;background:#1b1f2a;border:1px solid #2a2f3d;color:#555c70;">Z</button>
+      <button id="btn-pillar-repeat" class="action-btn" style="flex:0 0 auto;padding:6px 7px;font-size:11px;background:#1b1f2a;border:1px solid #2a2f3d;color:#555c70;" title="繰り返し ON/OFF（ONで、軸以外の行に 繰り返し と 間隔 が出る）">繰返</button>
     </div>
     <!-- 楕円専用UI (ellipse選択時のみ表示。勾配軸の行と同じ位置) -->
     <div id="ellipse-options-row" style="display:none; gap:6px; align-items:center;">

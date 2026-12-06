@@ -83,6 +83,9 @@ Python
 - `sizeStep(id, state)` … ±ボタンの増減幅（既定 1）。楕円の「中心固定」は xz で 2
 - `resizeLinked(values, id, newSize, state)` … サイズ欄が変わったときの連動（他のサイズ欄・基準点の更新）。楕円の「円」「中心固定」
 - `sizeFromForm(values, state)` … 入力欄の値から実際のサイズを作る（ピラーの「長さ」）
+- `paramsFromForm(values, state)` … 入力欄の値から固有パラメータの一部を作る（ピラーの「繰り返し」「間隔」。`values` には間隔欄 `gx/gy/gz` も入る）。`readShapeSpec` が `params` に足す
+- `sizesToForm(entry)` … 編集開始時、エントリを入力欄の値に直す（`sizeFromForm` の逆。間隔欄は `gx/gy/gz`）
+- `sizesOnSelect(values, state)` … 他の形状からこの形状を選んだとき、入力欄をどう直すか（ピラーは軸の欄だけ長さとして引き継ぎ、繰り返し・間隔は初期値）
 
 画面上のボタン（円・中心固定など）は、ピラー・楕円の `js/ui/*-controls.js` が見本です。
 
