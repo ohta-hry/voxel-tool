@@ -76,8 +76,10 @@ export const TIMING = {
   feedbackMs: 1500,
   spinHoldDelayMs: 400,
   spinRepeatMs: 80,
-  viewportSelectionHoldMs: 750,
-  viewportSelectionMoveTolerancePx: 8,
+  viewportSelectionTapMaxMs: 300,         // これより長く押していたらタップとは見なさない（長押しでは選択しない）
+  viewportSelectionDoubleTapMs: 350,      // 1回目のタップから2回目のタップまでの許容時間
+  viewportSelectionDoubleTapDistancePx: 24, // 1回目と2回目のタップ位置の許容ずれ
+  viewportSelectionMoveTolerancePx: 8,    // 押している間にこれ以上動いたらドラッグ（視点操作）なのでタップではない
 };
 
 // ── OrbitControls ─────────────────────────────────────────────────────────────
